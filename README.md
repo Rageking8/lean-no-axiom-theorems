@@ -5,3 +5,13 @@ A collection of notable theorems proved in Lean without Mathlib or any axioms, i
 ## Lean proofs
 
 All Lean proofs are self-contained and in a single file.
+
+The version information for each Lean file will be placed at the top as a comment. This is the code used to create the version string:
+
+```lean4
+#eval IO.println <|
+  "Checked using live.lean-lang.org\n" ++
+  s!"Nightly Testing ({Lean.version.specialDesc.drop 8} without mathlib)\n\n" ++
+  s!"Lean version: {Lean.versionString}\n" ++
+  s!"Lean git hash: {Lean.githash}"
+```
