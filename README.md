@@ -1,1 +1,1 @@
-# lean-no-axiom-theorems
+# Lean no axiom theorems
