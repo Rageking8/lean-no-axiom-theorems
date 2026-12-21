@@ -5,6 +5,7 @@ A collection of notable theorems proved in Lean without Mathlib or any axioms, i
 ## Theorems
 
 1. [Euclid's theorem](theorems/euclids_theorem/README.md)
+1. [$`\sqrt{2}`$ irrational](theorems/sqrt_two_irrational/README.md)
 
 ## Lean proofs
 
