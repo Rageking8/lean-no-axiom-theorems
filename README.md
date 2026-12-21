@@ -20,3 +20,7 @@ The version information for each Lean file will be placed at the top as a commen
   s!"Lean version: {Lean.versionString}\n" ++
   s!"Lean git hash: {Lean.githash}"
 ```
+
+## AI disclosure
+
+The theorems are fully formalized using AI, with human review of the resulting formalizations.
