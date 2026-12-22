@@ -1,6 +1,6 @@
 # Euler's four-square identity
 
-[Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_four-square_identity) | [Mathlib](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SumFourSquares.html#Nat.euler_four_squares)
+[Wikipedia](https://en.wikipedia.org/wiki/Euler%27s_four-square_identity) | [Mathlib docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/SumFourSquares.html#Nat.euler_four_squares)
 
 Euler's four-square identity says that the product of two numbers, each a sum of four squares, is itself a sum of four squares.
 
