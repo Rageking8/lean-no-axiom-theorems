@@ -119,7 +119,7 @@ theorem ip_not_dvd_succ {p F : Nat} (hp : 2 ≤ p) (h₁ : p ∣ F) (h₂ : p �
       rw [← ha, ← hb] at h
       exact Nat.lt_irrefl F h
 
-theorem exists_infinite_primes (n : Nat) :
+theorem euclids_theorem (n : Nat) :
     ∃ p : Nat, n ≤ p ∧ IsPrime p := by
   obtain ⟨F, hF, hdiv⟩ := ip_fact n
   obtain ⟨p, hp, hpd⟩ := ip_prime_dvd (F + 1) (Nat.succ_le_succ hF)
@@ -130,6 +130,6 @@ theorem exists_infinite_primes (n : Nat) :
     have hp0 : 0 < p := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hp.1
     exact (ip_not_dvd_succ hp.1 (hdiv p hp0 (Nat.le_of_lt h)) hpd).elim
 
-/-- info: 'exists_infinite_primes' does not depend on any axioms -/
+/-- info: 'euclids_theorem' does not depend on any axioms -/
 #guard_msgs in
-#print axioms exists_infinite_primes
+#print axioms euclids_theorem
