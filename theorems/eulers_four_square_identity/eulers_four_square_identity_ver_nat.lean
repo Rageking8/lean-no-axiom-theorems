@@ -1,9 +1,9 @@
 /-
 Checked using live.lean-lang.org
-Nightly Testing (2026-12-21 without mathlib)
+Nightly Testing (2026-12-22 without mathlib)
 
-Lean version: 4.39.0-nightly-2026-12-21
-Lean git hash: e298474de5c646b6a527cd76f5c1588b7d55ae66
+Lean version: 4.39.0-nightly-2026-12-22
+Lean git hash: c6b28d598c8a3915088ccfa2a7ecc2080a8eb285
 -/
 
 namespace FourSq
@@ -223,7 +223,7 @@ theorem nat_identity (a b c d x y z w : Nat) :
 end FourSq
 
 open FourSq in
-theorem eulers_four_square_identity (a b c d x y z w : Nat) :
+theorem eulers_four_square_identity_ver_nat (a b c d x y z w : Nat) :
     ((a : Int) * x - b * y - c * z - d * w).natAbs ^ 2 +
       ((a : Int) * y + b * x + c * w - d * z).natAbs ^ 2 +
       ((a : Int) * z - b * w + c * x + d * y).natAbs ^ 2 +
@@ -247,6 +247,6 @@ theorem eulers_four_square_identity (a b c d x y z w : Nat) :
   rw [← e1, ← e2, ← e3, ← e4]
   exact add_swap4 _ _ _ _ _ _ _ _
 
-/-- info: 'eulers_four_square_identity' does not depend on any axioms -/
+/-- info: 'eulers_four_square_identity_ver_nat' does not depend on any axioms -/
 #guard_msgs in
-#print axioms eulers_four_square_identity
+#print axioms eulers_four_square_identity_ver_nat
