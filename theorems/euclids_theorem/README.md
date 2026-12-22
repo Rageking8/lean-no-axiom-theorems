@@ -1,5 +1,7 @@
 # Euclid's theorem
 
+[Wikipedia](https://en.wikipedia.org/wiki/Euclid%27s_theorem) | [Mathlib](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html#Nat.exists_infinite_primes)
+
 There exists infinitely many prime numbers.
 
 ## Lean
