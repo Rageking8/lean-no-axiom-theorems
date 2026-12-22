@@ -22,3 +22,19 @@ theorem eulers_four_square_identity_ver_nat (a b c d x y z w : Nat) :
       (x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2) := by
   sorry
 ```
+
+### Version integer
+
+[Full proof (584 lines)](eulers_four_square_identity_ver_int.lean)
+
+A formalization of the identity over the integers, adapted from [`leanprover/comparator-live/Projects/mathlib-stable/TrustedChallenges/Euler's four-square identity.lean`](https://github.com/leanprover/comparator-live/blob/93e7140a8b34588fd1cfabf285a20520e5236139/Projects/mathlib-stable/TrustedChallenges/Euler's%20four-square%20identity.lean#L2-L6) with minor tweaks on the style.
+
+```lean4
+theorem eulers_four_square_identity_ver_int (a b c d p q r s : Int) :
+    (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) * (p ^ 2 + q ^ 2 + r ^ 2 + s ^ 2) =
+      (a * p - b * q - c * r - d * s) ^ 2 +
+      (a * q + b * p + c * s - d * r) ^ 2 +
+      (a * r - b * s + c * p + d * q) ^ 2 +
+      (a * s + b * r - c * q + d * p) ^ 2 := by
+  sorry
+```
