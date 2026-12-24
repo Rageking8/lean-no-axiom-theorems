@@ -1,0 +1,6 @@
+name = "lean-no-axiom-theorems"
+defaultTargets = ["theorems"]
+
+[[lean_lib]]
+name = "theorems"
+globs = ["theorems.+"]
