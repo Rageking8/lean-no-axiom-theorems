@@ -7,3 +7,4 @@
 1. [Denumerability of the rationals](denumerability_of_the_rationals/README.md)
 1. [Pythagorean triple classification](pythagorean_triple_classification/README.md)
 1. [Euclid's lemma](euclids_lemma/README.md)
+1. [Fermat's theorem on sums of two squares](fermats_theorem_on_sums_of_two_squares/README.md)

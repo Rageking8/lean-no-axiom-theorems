@@ -11,6 +11,7 @@ A collection of notable theorems proved in Lean without Mathlib or any axioms, i
 1. [Denumerability of the rationals](theorems/denumerability_of_the_rationals/README.md)
 1. [Pythagorean triple classification](theorems/pythagorean_triple_classification/README.md)
 1. [Euclid's lemma](theorems/euclids_lemma/README.md)
+1. [Fermat's theorem on sums of two squares](theorems/fermats_theorem_on_sums_of_two_squares/README.md)
 
 ## Lean proofs
 
