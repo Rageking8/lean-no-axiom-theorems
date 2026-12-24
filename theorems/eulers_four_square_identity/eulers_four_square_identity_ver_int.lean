@@ -1,11 +1,3 @@
-/-
-Checked using live.lean-lang.org
-Nightly Testing (2026-12-22 without mathlib)
-
-Lean version: 4.39.0-nightly-2026-12-22
-Lean git hash: c6b28d598c8a3915088ccfa2a7ecc2080a8eb285
--/
-
 namespace FourSq
 
 /-! ### Natural number facts -/

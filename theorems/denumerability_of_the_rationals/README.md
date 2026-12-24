@@ -6,7 +6,7 @@ The rationals are denumerable, meaning there is a bijection between the natural 
 
 ## Lean
 
-[Full proof (221 lines)](denumerability_of_the_rationals.lean)
+[Full proof (213 lines)](denumerability_of_the_rationals.lean)
 
 ```lean4
 theorem denumerability_of_the_rationals : ∃ (f : Nat → Rat)

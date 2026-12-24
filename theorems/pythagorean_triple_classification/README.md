@@ -6,7 +6,7 @@ Integers $x$, $y$, $z$ satisfy $x^2 + y^2 = z^2$ exactly when, for some integers
 
 ## Lean
 
-[Full proof (703 lines)](pythagorean_triple_classification.lean)
+[Full proof (695 lines)](pythagorean_triple_classification.lean)
 
 Adapted from [`leanprover-community/mathlib4/Mathlib/NumberTheory/PythagoreanTriples.lean`](https://github.com/leanprover-community/mathlib4/blob/b9095a9f31018f31a400966fcb15703a24e3623b/Mathlib/NumberTheory/PythagoreanTriples.lean#L606-L611) with minor tweaks on the style.
 

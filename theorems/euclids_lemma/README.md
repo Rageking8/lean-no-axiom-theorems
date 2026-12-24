@@ -4,7 +4,7 @@
 
 ## Lean
 
-[Full proof (114 lines)](euclids_lemma.lean)
+[Full proof (106 lines)](euclids_lemma.lean)
 
 Adapted from [`leanprover-community/mathlib4/Mathlib/Data/Nat/Prime/Defs.lean`](https://github.com/leanprover-community/mathlib4/blob/a86f3034188fae782b43d2296b591edb936dfd4e/Mathlib/Data/Nat/Prime/Defs.lean#L429) keeping only the forward direction, with minor changes for core Lean and some style tweaks.
 

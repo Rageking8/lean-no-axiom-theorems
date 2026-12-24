@@ -6,7 +6,7 @@ There exists infinitely many prime numbers.
 
 ## Lean
 
-[Full proof (135 lines)](euclids_theorem.lean)
+[Full proof (127 lines)](euclids_theorem.lean)
 
 ```lean4
 def IsPrime (p : Nat) : Prop :=

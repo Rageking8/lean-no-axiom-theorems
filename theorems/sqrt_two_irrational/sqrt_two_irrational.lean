@@ -1,11 +1,3 @@
-/-
-Checked using live.lean-lang.org
-Nightly Testing (2026-12-21 without mathlib)
-
-Lean version: 4.39.0-nightly-2026-12-21
-Lean git hash: e298474de5c646b6a527cd76f5c1588b7d55ae66
--/
-
 theorem nat_succ_ne_zero (n : Nat) (h : Nat.succ n = 0) : False :=
   have e : True = False :=
     congrArg (fun m : Nat =>

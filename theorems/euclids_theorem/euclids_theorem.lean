@@ -1,11 +1,3 @@
-/-
-Checked using live.lean-lang.org
-Nightly Testing (2026-12-21 without mathlib)
-
-Lean version: 4.39.0-nightly-2026-12-21
-Lean git hash: e298474de5c646b6a527cd76f5c1588b7d55ae66
--/
-
 def IsPrime (p : Nat) : Prop :=
   2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
 

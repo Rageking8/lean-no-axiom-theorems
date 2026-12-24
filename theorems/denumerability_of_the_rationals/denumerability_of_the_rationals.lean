@@ -1,11 +1,3 @@
-/-
-Checked using live.lean-lang.org
-Nightly Testing (2026-12-23 without mathlib)
-
-Lean version: 4.39.0-nightly-2026-12-23
-Lean git hash: eaca62a86528b9a605694d55f5df39cf05b75bd0
--/
-
 namespace RatDenum
 
 /-! ### `if` lemmas (stated here so the proof depends on no particular core names) -/
