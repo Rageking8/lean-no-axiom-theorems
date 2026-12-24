@@ -6,3 +6,4 @@
 1. [If $`2^p - 1`$ is prime, then $`p`$ is prime](if_2_p_1_is_prime_then_p_is_prime/README.md)
 1. [Denumerability of the rationals](denumerability_of_the_rationals/README.md)
 1. [Pythagorean triple classification](pythagorean_triple_classification/README.md)
+1. [Euclid's lemma](euclids_lemma/README.md)
