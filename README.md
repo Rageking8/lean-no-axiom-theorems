@@ -8,6 +8,7 @@ A collection of notable theorems proved in Lean without Mathlib or any axioms, i
 1. [$`\sqrt{2}`$ irrational](theorems/sqrt_two_irrational/README.md)
 1. [Euler's four-square identity](theorems/eulers_four_square_identity/README.md)
 1. [If $`2^p - 1`$ is prime, then $`p`$ is prime](theorems/if_2_p_1_is_prime_then_p_is_prime/README.md)
+1. [Denumerability of the rationals](theorems/denumerability_of_the_rationals/README.md)
 
 ## Lean proofs
 
