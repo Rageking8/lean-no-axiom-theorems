@@ -1,0 +1,18 @@
+# Euclid's division lemma
+
+[Wikipedia](https://en.wikipedia.org/wiki/Euclidean_division#Division_theorem)
+
+Euclid's division lemma (also known as the division theorem or division algorithm) says that dividing an integer $a$ by a non-zero integer $b$ gives exactly one integer quotient $q$ and one integer remainder $r$ such that $a = bq + r$ and $r$ is non-negative and smaller in size than $b$.
+
+## Lean
+
+### Version natural
+
+[Full proof (46 lines)](euclids_division_lemma_ver_nat.lean)
+
+```lean4
+theorem euclids_division_lemma_ver_nat (a b : Nat) (hb : 0 < b) :
+    ∃ q r : Nat, (a = b * q + r ∧ r < b) ∧ ∀ q' r' : Nat,
+      (a = b * q' + r' ∧ r' < b) → q' = q ∧ r' = r := by
+  sorry
+```

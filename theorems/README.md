@@ -8,3 +8,4 @@
 1. [Pythagorean triple classification](pythagorean_triple_classification/README.md)
 1. [Euclid's lemma](euclids_lemma/README.md)
 1. [Fermat's theorem on sums of two squares](fermats_theorem_on_sums_of_two_squares/README.md)
+1. [Euclid's division lemma](euclids_division_lemma/README.md)
