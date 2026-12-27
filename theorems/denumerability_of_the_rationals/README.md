@@ -6,10 +6,12 @@ The rationals are denumerable, meaning there is a bijection between the natural 
 
 ## Lean
 
-[Full proof (213 lines)](denumerability_of_the_rationals.lean)
+### Version invertible
+
+[Full proof (213 lines)](denumerability_of_the_rationals_ver_invert.lean)
 
 ```lean4
-theorem denumerability_of_the_rationals : ∃ (f : Nat → Rat)
+theorem denumerability_of_the_rationals_ver_invert : ∃ (f : Nat → Rat)
     (g : Rat → Nat), (∀ n, g (f n) = n) ∧ (∀ q, f (g q) = q) := by
   sorry
 ```

@@ -200,7 +200,7 @@ theorem cnt_nth : ∀ n, cnt (nth n) = n
 end RatDenum
 
 open RatDenum in
-theorem denumerability_of_the_rationals : ∃ (f : Nat → Rat)
+theorem denumerability_of_the_rationals_ver_invert : ∃ (f : Nat → Rat)
     (g : Rat → Nat), (∀ n, g (f n) = n) ∧ (∀ q, f (g q) = q) := by
   refine ⟨fun n => dec (nth n), fun q => cnt (enc q), fun n => ?_, fun q => ?_⟩
   · exact (congrArg cnt (nth_good n)).trans (cnt_nth n)
@@ -208,6 +208,6 @@ theorem denumerability_of_the_rationals : ∃ (f : Nat → Rat)
       cnt_inj (nth_good _) (good_enc q) (cnt_nth _)
     exact (congrArg dec h).trans (dec_enc q)
 
-/-- info: 'denumerability_of_the_rationals' does not depend on any axioms -/
+/-- info: 'denumerability_of_the_rationals_ver_invert' does not depend on any axioms -/
 #guard_msgs in
-#print axioms denumerability_of_the_rationals
+#print axioms denumerability_of_the_rationals_ver_invert
