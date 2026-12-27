@@ -16,3 +16,14 @@ theorem euclids_division_lemma_ver_nat (a b : Nat) (hb : 0 < b) :
       (a = b * q' + r' ∧ r' < b) → q' = q ∧ r' = r := by
   sorry
 ```
+
+### Version integer
+
+[Full proof (144 lines)](euclids_division_lemma_ver_int.lean)
+
+```lean4
+theorem euclids_division_lemma_ver_int (a b : Int) (hb : 0 < b) :
+    ∃ q r : Int, (a = b * q + r ∧ 0 ≤ r ∧ r < b) ∧ ∀ q' r' : Int,
+      (a = b * q' + r' ∧ 0 ≤ r' ∧ r' < b) → q' = q ∧ r' = r := by
+  sorry
+```
