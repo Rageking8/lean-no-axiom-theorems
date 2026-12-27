@@ -15,3 +15,13 @@ theorem denumerability_of_the_rationals_ver_invert : ∃ (f : Nat → Rat)
     (g : Rat → Nat), (∀ n, g (f n) = n) ∧ (∀ q, f (g q) = q) := by
   sorry
 ```
+
+### Version bijective
+
+[Full proof (274 lines)](denumerability_of_the_rationals_ver_biject.lean)
+
+```lean4
+theorem denumerability_of_the_rationals_ver_biject : ∃ f : Nat → Rat,
+    (∀ m n, f m = f n → m = n) ∧ (∀ q, ∃ n, f n = q) := by
+  sorry
+```
