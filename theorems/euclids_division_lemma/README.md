@@ -27,3 +27,15 @@ theorem euclids_division_lemma_ver_int (a b : Int) (hb : 0 < b) :
       (a = b * q' + r' ∧ 0 ≤ r' ∧ r' < b) → q' = q ∧ r' = r := by
   sorry
 ```
+
+### Version general
+
+[Full proof (224 lines)](euclids_division_lemma_ver_gen.lean)
+
+```lean4
+theorem euclids_division_lemma_ver_gen (a b : Int) (hb : b ≠ 0) :
+    ∃ q r : Int, (a = b * q + r ∧ 0 ≤ r ∧ r < b.natAbs) ∧
+      ∀ q' r' : Int, (a = b * q' + r' ∧ 0 ≤ r' ∧ r' < b.natAbs) →
+      q' = q ∧ r' = r := by
+  sorry
+```
