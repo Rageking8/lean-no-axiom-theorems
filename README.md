@@ -20,3 +20,11 @@ All Lean proofs are self-contained and in a single file.
 ## AI disclosure
 
 The theorems are fully formalized using AI, with human review of the resulting formalizations.
+
+### Prompt
+
+Example prompt for asking an AI to complete the theorems:
+
+```txt
+Complete the following Lean 4 proof on the latest nightly without using Mathlib or any axioms (no propext, Quot.sound, or Classical.choice):
+```
