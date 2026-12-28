@@ -15,7 +15,7 @@ Each of the following has only one version unless otherwise stated.
 1. [Euclid's lemma](theorems/euclids_lemma/README.md)
 1. [Fermat's theorem on sums of two squares](theorems/fermats_theorem_on_sums_of_two_squares/README.md)
 1. [Euclid's division lemma](theorems/euclids_division_lemma/README.md) (3 versions)
-1. [Bézout's identity](theorems/bezouts_identity/README.md)
+1. [Bézout's identity](theorems/bezouts_identity/README.md) (2 versions)
 
 ## Lean proofs
 

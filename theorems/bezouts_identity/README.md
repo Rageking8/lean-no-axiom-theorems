@@ -17,3 +17,23 @@ theorem bezouts_identity_ver_int_gcd (a b : Int) :
     ∃ x y : Int, a * x + b * y = Int.gcd a b := by
   sorry
 ```
+
+### Version custom gcd
+
+[Full proof (132 lines)](bezouts_identity_ver_custom_gcd.lean)
+
+This version uses a custom `IntGcd` instead of core Lean's `Int.gcd`, to reduce the chance that the theorem will depend on an axiom in future versions of Lean. To preserve this benefit, the full proof should not use Lean's `Nat.gcd` or `Int.gcd`, either directly or indirectly.
+
+```lean4
+def IntGcd (a b : Int) : Nat :=
+  go a.natAbs a.natAbs b.natAbs
+where
+  go : Nat → Nat → Nat → Nat
+    | 0,        _,     b => b
+    | _ + 1,    0,     b => b
+    | fuel + 1, a + 1, b => go fuel (b % (a + 1)) (a + 1)
+
+theorem bezouts_identity_ver_custom_gcd (a b : Int) :
+    ∃ x y : Int, a * x + b * y = IntGcd a b := by
+  sorry
+```
