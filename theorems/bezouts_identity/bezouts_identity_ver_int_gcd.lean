@@ -132,7 +132,7 @@ theorem mul_neg_coeff (a : Int) (x : Nat) : ∃ z : Int, a * z = Int.negOfNat (a
 end AxiomFreeBezout
 
 open AxiomFreeBezout in
-theorem bezouts_identity (a b : Int) :
+theorem bezouts_identity_ver_int_gcd (a b : Int) :
     ∃ x y : Int, a * x + b * y = Int.gcd a b := by
   cases nat_bezout a.natAbs b.natAbs with
   | inl h =>
@@ -146,6 +146,6 @@ theorem bezouts_identity (a b : Int) :
     have ⟨y', hy⟩ := mul_pos_coeff b y
     exact ⟨x', y', by rw [hx, hy, h]; exact negOfNat_add _ _⟩
 
-/-- info: 'bezouts_identity' does not depend on any axioms -/
+/-- info: 'bezouts_identity_ver_int_gcd' does not depend on any axioms -/
 #guard_msgs in
-#print axioms bezouts_identity
+#print axioms bezouts_identity_ver_int_gcd

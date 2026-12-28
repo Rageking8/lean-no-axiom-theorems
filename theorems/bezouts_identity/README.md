@@ -6,10 +6,12 @@ For any integers $a$ and $b$, there exist integers $x$ and $y$ such that $ax + b
 
 ## Lean
 
-[Full proof (151 lines)](bezouts_identity.lean)
+### Version `Int.gcd`
+
+[Full proof (151 lines)](bezouts_identity_ver_int_gcd.lean)
 
 ```lean4
-theorem bezouts_identity (a b : Int) :
+theorem bezouts_identity_ver_int_gcd (a b : Int) :
     ∃ x y : Int, a * x + b * y = Int.gcd a b := by
   sorry
 ```
