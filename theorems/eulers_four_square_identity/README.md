@@ -8,7 +8,7 @@ Euler's four-square identity says that the product of two numbers, each a sum of
 
 ### Version natural
 
-[Full proof (244 lines)](eulers_four_square_identity_ver_nat.lean)
+[Full proof (95 lines)](eulers_four_square_identity_ver_nat.lean)
 
 A formalization of the identity over the natural numbers, adapted from [`leanprover-community/mathlib4/Mathlib/NumberTheory/SumFourSquares.lean`](https://github.com/leanprover-community/mathlib4/blob/36878561658c0677ba31eeff99ee19d71aa02b39/Mathlib/NumberTheory/SumFourSquares.lean#L32-L37) with minor changes to work in core Lean.
 
