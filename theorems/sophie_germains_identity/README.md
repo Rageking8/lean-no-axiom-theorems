@@ -18,3 +18,16 @@ theorem sophie_germains_identity_ver_squares (x y : Int) :
       ((x - y) ^ 2 + y ^ 2) := by
   sorry
 ```
+
+### Version expanded
+
+[Full proof (143 lines)](sophie_germains_identity_ver_expanded.lean)
+
+$x^4 + 4y^4 = (x^2 + 2xy + 2y^2) \cdot (x^2 - 2xy + 2y^2)$
+
+```lean4
+theorem sophie_germains_identity_ver_expanded (x y : Int) :
+    x ^ 4 + 4 * y ^ 4 = (x ^ 2 + 2 * x * y + 2 * y ^ 2) *
+      (x ^ 2 - 2 * x * y + 2 * y ^ 2) := by
+  sorry
+```
