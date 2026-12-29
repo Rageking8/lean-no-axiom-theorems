@@ -6,7 +6,7 @@ $\sqrt{2}$ is irrational.
 
 ## Lean
 
-[Full proof (207 lines)](sqrt_two_irrational.lean)
+[Full proof (40 lines)](sqrt_two_irrational.lean)
 
 ```lean4
 theorem sqrt_two_irrational :
