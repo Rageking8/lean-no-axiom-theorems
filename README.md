@@ -1,6 +1,6 @@
 # Lean no axiom theorems
 
-A collection of notable theorems proved in Lean without Mathlib or any axioms, including Lean's standard ones (`propext`, `Quot.sound`, and `Classical.choice`).
+A collection of notable theorems proved in Lean without Mathlib or any axioms, including Lean's standard ones (`propext`, `Quot.sound`, and `Classical.choice`). This repository exists mainly as a curiosity, exploring what is possible to state and prove in core Lean under the somewhat pathological constraint of strictly no axioms.
 
 ## Theorems
 
