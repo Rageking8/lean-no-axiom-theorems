@@ -20,7 +20,7 @@ Each of the following has only one version unless otherwise stated.
 
 ## Lean proofs
 
-All Lean proofs are self-contained and in a single file.
+Each Lean proof is self-contained in a single file, with no imports or dependencies. This makes the proofs easy to browse or adapt, but shared constructs have to be duplicated across files. The duplication is especially apparent when one theorem is a consequence of another and is proved using it. However, this repository is meant as a collection of artifacts rather than a reusable library, so the self-contained approach was chosen.
 
 ## AI disclosure
 
