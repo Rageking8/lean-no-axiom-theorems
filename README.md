@@ -22,6 +22,8 @@ Each of the following has only one version unless otherwise stated.
 
 Each Lean proof is self-contained in a single file, with no imports or dependencies. This makes the proofs easy to browse or adapt, but shared constructs have to be duplicated across files. The duplication is especially apparent when one theorem is a consequence of another and is proved using it. However, this repository is meant as a collection of artifacts rather than a reusable library, so the self-contained approach was chosen.
 
+For a proof to be axiom-free, the theorem statement itself must not rely on any axioms. This constraint makes some formalizations less than ideal in terms of rigour and generality. For example, Lean's `Rat` addition can't be used as it depends on axioms.
+
 ## AI disclosure
 
 The theorems are fully formalized using AI, with human review of the resulting formalizations.
