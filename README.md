@@ -24,6 +24,8 @@ Each Lean proof is self-contained in a single file, with no imports or dependenc
 
 For a proof to be axiom-free, the theorem statement itself must not rely on any axioms. This constraint makes some formalizations less than ideal in terms of rigour and generality. For example, Lean's `Rat` addition can't be used as it depends on axioms.
 
+Some theorems have more than one version. The versions may differ in formalization style, use one of several mathematically equivalent formulations, or replace Lean constructs that rely on axioms with custom implementations.
+
 ## AI disclosure
 
 The theorems are fully formalized using AI, with human review of the resulting formalizations.
