@@ -1,126 +1,68 @@
 def IsPrime (p : Nat) : Prop :=
   2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
 
-/-- Associativity of multiplication, reproved to avoid `propext`. -/
-theorem ip_mul_assoc (a b c : Nat) : a * b * c = a * (b * c) := by
-  induction c with
-  | zero => rfl
-  | succ c ih =>
-    show a * b * c + a * b = a * (b * c + b)
-    rw [ih]
-    exact (Nat.left_distrib a (b * c) b).symm
+/-- Transitivity of divisibility, reproved to avoid `propext`. -/
+theorem ip_dvd_trans : ∀ {a b c : Nat}, a ∣ b → b ∣ c → a ∣ c
+  | a, _, _, ⟨x, rfl⟩, ⟨y, rfl⟩ => ⟨x * y, by
+    induction y with
+    | zero => rfl
+    | succ y ih => exact (congrArg (· + a * x) ih).trans (Nat.mul_add a (x * y) x).symm⟩
 
-/-- Transitivity of divisibility. -/
-theorem ip_dvd_trans {a b c : Nat} (h₁ : a ∣ b) (h₂ : b ∣ c) : a ∣ c :=
-  match h₁, h₂ with
-  | ⟨x, hx⟩, ⟨y, hy⟩ => ⟨x * y, by rw [hy, hx]; exact ip_mul_assoc a x y⟩
-
-/-- A divisor of a positive number is at most that number. -/
-theorem ip_le_of_dvd {d m : Nat} (hm : 0 < m) (h : d ∣ m) : d ≤ m :=
-  match h with
-  | ⟨0, hq⟩ => absurd (hq ▸ hm : 0 < d * 0) (Nat.lt_irrefl 0)
-  | ⟨q + 1, hq⟩ => by
-    rw [hq]
-    exact Nat.le_add_left d (d * q)
-
-/-- Bounded search for a quotient. -/
-theorem ip_search (d m : Nat) : ∀ k : Nat,
-    (∃ q, m = d * q) ∨ (∀ q, q < k → m ≠ d * q)
-  | 0 => Or.inr fun q hq => absurd hq (Nat.not_lt_zero q)
+/-- Search below `k` for the least number satisfying a decidable predicate. -/
+theorem ip_search {P : Nat → Prop} (em : ∀ i, P i ∨ ¬ P i) : ∀ k : Nat,
+    (∃ i, P i ∧ ∀ j, j < i → ¬ P j) ∨ ∀ i, i < k → ¬ P i
+  | 0 => .inr fun i hi => absurd hi (Nat.not_lt_zero i)
   | k + 1 =>
-    match ip_search d m k with
-    | Or.inl h => Or.inl h
-    | Or.inr h =>
-      match Nat.decEq m (d * k) with
-      | isTrue e => Or.inl ⟨k, e⟩
-      | isFalse ne => Or.inr fun q hq =>
-        match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hq) with
-        | Or.inl hlt => h q hlt
-        | Or.inr heq => fun e => ne (heq ▸ e)
+    match ip_search em k, em k with
+    | .inl h, _ => .inl h
+    | .inr h, .inl hk => .inl ⟨k, hk, h⟩
+    | .inr h, .inr hk => .inr fun i hi =>
+      match Nat.lt_add_one_iff_lt_or_eq.1 hi with
+      | .inl hlt => h i hlt
+      | .inr heq => heq ▸ hk
 
-/-- Divisibility by a positive number is decidable. -/
-theorem ip_dvd_em (d m : Nat) (hd : 0 < d) : d ∣ m ∨ ¬ d ∣ m :=
-  match ip_search d m (m + 1) with
-  | Or.inl ⟨q, hq⟩ => Or.inl ⟨q, hq⟩
-  | Or.inr h => Or.inr fun ⟨q, hq⟩ => by
-    have h1 : 1 * q ≤ d * q := Nat.mul_le_mul_right q hd
-    rw [Nat.one_mul, ← hq] at h1
-    exact h q (Nat.lt_succ_of_le h1) hq
+/-- Divisibility by `d + 1` is decidable. -/
+theorem ip_dvd_em (d m : Nat) : d + 1 ∣ m ∨ ¬ d + 1 ∣ m :=
+  match ip_search (P := fun q => m = (d + 1) * q) (fun _ => Decidable.em _) (m + 1) with
+  | .inl ⟨q, hq, _⟩ => .inl ⟨q, hq⟩
+  | .inr h => .inr fun ⟨q, hq⟩ =>
+    h q (Nat.lt_succ_of_le (hq ▸ Nat.le_mul_of_pos_left q (Nat.succ_pos d))) hq
 
-/-- Search below `k` for the least divisor of `m` that is at least 2. -/
-theorem ip_least (m : Nat) : ∀ k : Nat,
-    (∃ d, 2 ≤ d ∧ d ∣ m ∧ ∀ e, 2 ≤ e → e ∣ m → d ≤ e) ∨
-    (∀ d, 2 ≤ d → d < k → ¬ d ∣ m)
-  | 0 => Or.inr fun d _ hd => absurd hd (Nat.not_lt_zero d)
-  | k + 1 =>
-    match ip_least m k with
-    | Or.inl h => Or.inl h
-    | Or.inr h =>
-      have step (hn : 2 ≤ k → ¬ k ∣ m) : ∀ d, 2 ≤ d → d < k + 1 → ¬ d ∣ m :=
-        fun d h2 hd =>
-          match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hd) with
-          | Or.inl hlt => h d h2 hlt
-          | Or.inr heq => fun hdm => hn (heq ▸ h2) (heq ▸ hdm)
-      match Nat.lt_or_ge k 2 with
-      | Or.inl hk => Or.inr (step fun h2 => absurd hk (Nat.not_lt_of_le h2))
-      | Or.inr hk =>
-        match ip_dvd_em k m (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hk) with
-        | Or.inr hn => Or.inr (step fun _ => hn)
-        | Or.inl hy => Or.inl ⟨k, hk, hy, fun e he hem =>
-          match Nat.lt_or_ge e k with
-          | Or.inl hlt => absurd hem (h e he hlt)
-          | Or.inr hge => hge⟩
-
-/-- Every number that is at least 2 has a prime divisor. -/
-theorem ip_prime_dvd (m : Nat) (hm : 2 ≤ m) : ∃ p, IsPrime p ∧ p ∣ m :=
-  match ip_least m (m + 1) with
-  | Or.inr h => absurd ⟨1, (Nat.mul_one m).symm⟩ (h m hm (Nat.lt_succ_self m))
-  | Or.inl ⟨p, h2, hpm, hmin⟩ =>
-    have hp0 : 0 < p := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) h2
-    ⟨p, ⟨h2, fun d hd =>
-      match d, hd with
-      | 0, ⟨q, hq⟩ => by
-        rw [Nat.zero_mul] at hq
-        exact absurd (hq ▸ hp0) (Nat.lt_irrefl 0)
-      | 1, _ => Or.inl rfl
-      | d + 2, hd => Or.inr (Nat.le_antisymm (ip_le_of_dvd hp0 hd)
-          (hmin (d + 2) (Nat.le_add_left 2 d) (ip_dvd_trans hd hpm)))⟩, hpm⟩
+/-- Every number of the form `m + 2` has a prime divisor. -/
+theorem ip_prime_dvd (m : Nat) : ∃ p, IsPrime p ∧ p ∣ m + 2 :=
+  match ip_search (fun i => ip_dvd_em (i + 1) (m + 2)) (m + 1) with
+  | .inr h => absurd ⟨1, (Nat.mul_one _).symm⟩ (h m (Nat.lt_succ_self m))
+  | .inl ⟨i, hi, hmin⟩ => ⟨i + 2, ⟨Nat.le_add_left 2 i, fun
+    | 0, hd => absurd (Nat.pos_of_dvd_of_pos hd (Nat.succ_pos _)) (Nat.lt_irrefl 0)
+    | 1, _ => .inl rfl
+    | d + 2, hd => .inr (Nat.le_antisymm
+        (Nat.le_of_not_lt fun h => Nat.not_dvd_of_pos_of_lt (Nat.succ_pos _) h hd)
+        (Nat.add_le_add_right (Nat.le_of_not_lt fun h => hmin d h (ip_dvd_trans hd hi)) 2))⟩, hi⟩
 
 /-- Some positive number is divisible by each of `1, …, n` (namely `n!`). -/
-theorem ip_fact : ∀ n : Nat, ∃ F, 0 < F ∧ ∀ k, 0 < k → k ≤ n → k ∣ F
-  | 0 => ⟨1, Nat.zero_lt_succ 0, fun _ h0 hk =>
-      absurd (Nat.lt_of_lt_of_le h0 hk) (Nat.lt_irrefl 0)⟩
+theorem ip_fact : ∀ n : Nat, ∃ F, ∀ k, 0 < k → k ≤ n → k ∣ F + 1
+  | 0 => ⟨0, fun _ h0 hk => absurd h0 (Nat.not_lt_of_le hk)⟩
   | n + 1 =>
-    match ip_fact n with
-    | ⟨F, hF, h⟩ => ⟨F * (n + 1), Nat.mul_pos hF (Nat.zero_lt_succ n), fun k h0 hk =>
-      match Nat.lt_or_eq_of_le hk with
-      | Or.inl hlt => ip_dvd_trans (h k h0 (Nat.le_of_lt_succ hlt)) ⟨n + 1, rfl⟩
-      | Or.inr heq => ⟨F, by rw [heq]; exact Nat.mul_comm F (n + 1)⟩⟩
+    let ⟨F, h⟩ := ip_fact n
+    ⟨(F + 1) * n + F, fun k h0 hk =>
+      match Nat.le_or_eq_of_le_succ hk with
+      | .inl hle => ip_dvd_trans (h k h0 hle) ⟨n + 1, rfl⟩
+      | .inr heq => heq ▸ Nat.dvd_mul_left (n + 1) (F + 1)⟩
 
 /-- A number that is at least 2 cannot divide both `F` and `F + 1`. -/
-theorem ip_not_dvd_succ {p F : Nat} (hp : 2 ≤ p) (h₁ : p ∣ F) (h₂ : p ∣ F + 1) : False :=
-  match h₁, h₂ with
-  | ⟨a, ha⟩, ⟨b, hb⟩ =>
+theorem ip_not_dvd_succ {p : Nat} (hp : 2 ≤ p) : ∀ {F : Nat}, p ∣ F → ¬ p ∣ F + 1
+  | _, ⟨a, rfl⟩, ⟨b, hb⟩ =>
     match Nat.lt_or_ge a b with
-    | Or.inl hab => by
-      have h : p * a + p ≤ p * b := Nat.mul_le_mul_left p hab
-      rw [← ha, ← hb] at h
-      exact Nat.lt_irrefl (F + 1) (Nat.le_trans (Nat.add_le_add_left hp F) h)
-    | Or.inr hba => by
-      have h : p * b ≤ p * a := Nat.mul_le_mul_left p hba
-      rw [← ha, ← hb] at h
-      exact Nat.lt_irrefl F h
+    | .inl h => Nat.not_succ_le_self _
+        (Nat.le_trans (Nat.add_le_add_left hp _) (hb ▸ Nat.mul_le_mul_left p h))
+    | .inr h => Nat.not_succ_le_self _ (hb ▸ Nat.mul_le_mul_left p h)
 
 theorem euclids_theorem (n : Nat) :
     ∃ p : Nat, n ≤ p ∧ IsPrime p := by
-  obtain ⟨F, hF, hdiv⟩ := ip_fact n
-  obtain ⟨p, hp, hpd⟩ := ip_prime_dvd (F + 1) (Nat.succ_le_succ hF)
-  refine ⟨p, ?_, hp⟩
-  cases Nat.lt_or_ge p n with
-  | inr h => exact h
-  | inl h =>
-    have hp0 : 0 < p := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hp.1
-    exact (ip_not_dvd_succ hp.1 (hdiv p hp0 (Nat.le_of_lt h)) hpd).elim
+  obtain ⟨F, hF⟩ := ip_fact n
+  obtain ⟨p, hp, hpd⟩ := ip_prime_dvd F
+  exact ⟨p, Nat.le_of_not_lt fun h =>
+    ip_not_dvd_succ hp.1 (hF p (Nat.zero_lt_of_lt hp.1) (Nat.le_of_lt h)) hpd, hp⟩
 
 /-- info: 'euclids_theorem' does not depend on any axioms -/
 #guard_msgs in
