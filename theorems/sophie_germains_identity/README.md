@@ -21,7 +21,7 @@ theorem sophie_germains_identity_ver_squares (x y : Int) :
 
 ### Version expanded
 
-[Full proof (143 lines)](sophie_germains_identity_ver_expanded.lean)
+[Full proof (86 lines)](sophie_germains_identity_ver_expanded.lean)
 
 $x^4 + 4y^4 = (x^2 + 2xy + 2y^2) \cdot (x^2 - 2xy + 2y^2)$
 
