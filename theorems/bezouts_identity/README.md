@@ -20,7 +20,7 @@ theorem bezouts_identity_ver_int_gcd (a b : Int) :
 
 ### Version custom gcd
 
-[Full proof (132 lines)](bezouts_identity_ver_custom_gcd.lean)
+[Full proof (80 lines)](bezouts_identity_ver_custom_gcd.lean)
 
 This version uses a custom `IntGcd` instead of core Lean's `Int.gcd`, to reduce the chance that the theorem will depend on an axiom in future versions of Lean. To preserve this benefit, the full proof should not use Lean's `Nat.gcd` or `Int.gcd`, either directly or indirectly.
 
