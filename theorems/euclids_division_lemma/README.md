@@ -21,7 +21,7 @@ theorem euclids_division_lemma_ver_nat (a b : Nat) (hb : 0 < b) :
 
 ### Version integer
 
-[Full proof (144 lines)](euclids_division_lemma_ver_int.lean)
+[Full proof (72 lines)](euclids_division_lemma_ver_int.lean)
 
 For all $a, b \in ℤ$ with $b \gt 0$, there exist unique $q, r \in ℤ$ such that $a = bq + r$ and $0 \le r \lt b$.
 
