@@ -25,3 +25,16 @@ theorem trivial_inequality_x_pow_2_ge_0_ver_int (x : Int) :
     x ^ 2 ≥ 0 := by
   sorry
 ```
+
+### Version rational
+
+[Full proof (229 lines)](trivial_inequality_x_pow_2_ge_0_ver_rat.lean)
+
+```lean4
+def RatPow (q : Rat) (n : Nat) : Rat :=
+  if h : _ ∧ _ then ⟨q.num ^ n, q.den ^ n, h.1, h.2⟩ else q
+
+theorem trivial_inequality_x_pow_2_ge_0_ver_rat (x : Rat) :
+    RatPow x 2 ≥ { num := 0 } := by
+  sorry
+```

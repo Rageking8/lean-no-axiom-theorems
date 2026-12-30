@@ -13,4 +13,4 @@ Each of the following has only one version unless otherwise stated.
 1. [Euclid's division lemma](euclids_division_lemma/README.md) (3 versions)
 1. [Bézout's identity](bezouts_identity/README.md) (2 versions)
 1. [Sophie Germain's identity](sophie_germains_identity/README.md) (2 versions)
-1. [Trivial inequality: $`x^2 \ge 0`$](trivial_inequality_x_pow_2_ge_0/README.md) (2 versions)
+1. [Trivial inequality: $`x^2 \ge 0`$](trivial_inequality_x_pow_2_ge_0/README.md) (3 versions)
