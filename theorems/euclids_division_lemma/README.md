@@ -34,7 +34,7 @@ theorem euclids_division_lemma_ver_int (a b : Int) (hb : 0 < b) :
 
 ### Version general
 
-[Full proof (224 lines)](euclids_division_lemma_ver_gen.lean)
+[Full proof (114 lines)](euclids_division_lemma_ver_gen.lean)
 
 For all $a, b \in ℤ$ with $b \ne 0$, there exist unique $q, r \in ℤ$ such that $a = bq + r$ and $0 \le r \lt \lvert b \rvert$.
 

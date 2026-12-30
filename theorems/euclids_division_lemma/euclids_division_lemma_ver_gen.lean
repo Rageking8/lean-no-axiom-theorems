@@ -1,223 +1,113 @@
--- The core versions of the next four `Nat` lemmas depend on `propext`, so we reprove them.
+-- `Int.subNatNat p q` is the integer `p - q`. Its core lemmas depend on `propext`, so the ones
+-- needed are reproved here.
 
-theorem natAddRightCancel {a b : Nat} : ∀ m : Nat, a + m = b + m → a = b
-  | 0, h => h
-  | m + 1, h => natAddRightCancel m (Nat.succ.inj h)
+theorem sub_succ (p q : Nat) : Int.subNatNat (p + 1) (q + 1) = Int.subNatNat p q := by
+  rw [Int.subNatNat, Nat.succ_sub_succ, Nat.succ_sub_succ, Int.subNatNat]
 
-theorem natAddLeftCancel {a b : Nat} (m : Nat) (h : m + a = m + b) : a = b :=
-  natAddRightCancel m (by rw [Nat.add_comm a, h, Nat.add_comm])
+theorem sub_shift (p q : Nat) : ∀ k, Int.subNatNat (p + k) (q + k) = Int.subNatNat p q
+  | 0 => rfl
+  | k + 1 => (sub_succ _ _).trans (sub_shift p q k)
 
-theorem natSubAddCancel : ∀ {p q : Nat}, p ≤ q → q - p + p = q
-  | 0, _, _ => rfl
-  | p + 1, 0, h => (Nat.not_succ_le_zero p h).elim
-  | p + 1, q + 1, h => by
-    rw [Nat.succ_sub_succ_eq_sub]
-    exact congrArg Nat.succ (natSubAddCancel (Nat.le_of_succ_le_succ h))
+theorem sub_zero (n : Nat) : Int.subNatNat n 0 = Int.ofNat n := by
+  rw [Int.subNatNat, Nat.zero_sub]; rfl
 
-theorem natSubEqZero : ∀ {p q : Nat}, p ≤ q → p - q = 0
-  | 0, q, _ => Nat.zero_sub q
-  | p + 1, 0, h => (Nat.not_succ_le_zero p h).elim
-  | p + 1, q + 1, h => by
-    rw [Nat.succ_sub_succ_eq_sub]
-    exact natSubEqZero (Nat.le_of_succ_le_succ h)
+theorem sub_surj : ∀ x : Int, ∃ p q, x = Int.subNatNat p q
+  | .ofNat n => ⟨n, 0, (sub_zero n).symm⟩
+  | .negSucc n => ⟨0, n + 1, rfl⟩
 
-/-- `Rep x p q` says that the integer `x` is the difference `p - q` of naturals. -/
-def Rep : Int → Nat → Nat → Prop
-  | .ofNat n, p, q => p = n + q
-  | .negSucc n, p, q => q = n + 1 + p
+theorem sub_add (k : Nat) : ∀ p q,
+    Int.subNatNat p q + Int.ofNat k = Int.subNatNat (p + k) q
+  | p, 0 => by rw [sub_zero, sub_zero]; rfl
+  | 0, q + 1 => by rw [Nat.zero_add]; rfl
+  | p + 1, q + 1 => by rw [sub_succ, sub_add k p q, Nat.succ_add, sub_succ]
 
-theorem Rep.shift {x : Int} {p q r s : Nat} (h : Rep x p q) (e : p + s = r + q) :
-    Rep x r s := by
-  cases x with
-  | ofNat n =>
-    have h : p = n + q := h
-    show r = n + s
-    apply natAddRightCancel q
-    rw [← e, h, Nat.add_right_comm]
-  | negSucc n =>
-    have h : q = n + 1 + p := h
-    show s = n + 1 + r
-    apply natAddLeftCancel p
-    rw [e, h, Nat.add_comm p, Nat.add_comm (n + 1) r, ← Nat.add_assoc]
+theorem mul_sub (n : Nat) : ∀ p q,
+    Int.ofNat n * Int.subNatNat p q = Int.subNatNat (n * p) (n * q)
+  | p, 0 => by rw [sub_zero]; exact (sub_zero _).symm
+  | 0, q + 1 => Int.negOfNat_eq_subNatNat_zero _
+  | p + 1, q + 1 => by rw [sub_succ, mul_sub n p q]; exact (sub_shift _ _ n).symm
 
-theorem Rep.uniq {x : Int} {p q r s : Nat} (h : Rep x p q) (h' : Rep x r s) :
+theorem sub_congr {p q r s : Nat} (h : p + s = r + q) :
+    Int.subNatNat p q = Int.subNatNat r s := by
+  rw [← sub_shift p q s, h, Nat.add_comm q, sub_shift]
+
+theorem sub_inj {p q r s : Nat} (h : Int.subNatNat p q = Int.subNatNat r s) :
     p + s = r + q := by
-  cases x with
-  | ofNat n =>
-    have h : p = n + q := h
-    have h' : r = n + s := h'
-    rw [h, h', Nat.add_right_comm]
-  | negSucc n =>
-    have h : q = n + 1 + p := h
-    have h' : s = n + 1 + r := h'
-    rw [h, h', Nat.add_comm p, Nat.add_comm r, Nat.add_right_comm]
+  have key : ∀ p q s, Int.subNatNat p q + Int.ofNat (s + q) = Int.ofNat (p + s) := by
+    intro p q s
+    rw [sub_add, ← Nat.add_assoc, ← sub_zero]
+    exact sub_congr rfl
+  exact Int.ofNat.inj (by rw [← key p q s, h, Nat.add_comm s, key])
 
-theorem Rep.inj {x y : Int} {p q : Nat} (h : Rep x p q) (h' : Rep y p q) : x = y := by
-  have absurd' : ∀ m n : Nat, p = m + q → q = n + 1 + p → False := fun m n h h' =>
-    Nat.lt_irrefl q (Nat.lt_of_le_of_lt (h ▸ Nat.le_add_left q m : q ≤ p)
-      (by rw [h', Nat.add_right_comm]; exact Nat.lt_succ_of_le (Nat.le_add_left p n)))
-  cases x with
-  | ofNat m => cases y with
-    | ofNat n => exact congrArg Int.ofNat (natAddRightCancel _ (Eq.trans (Eq.symm h) h'))
-    | negSucc n => exact (absurd' m n h h').elim
-  | negSucc m => cases y with
-    | ofNat n => exact (absurd' n m h' h).elim
-    | negSucc n =>
-      exact congrArg Int.negSucc
-        (Nat.succ.inj (natAddRightCancel _ (Eq.trans (Eq.symm h) h')))
-
-theorem Rep.sub (p q : Nat) : Rep (Int.subNatNat p q) p q := by
-  unfold Int.subNatNat
-  cases h : q - p with
-  | zero => exact (natSubAddCancel (Nat.le_of_sub_eq_zero h)).symm
-  | succ k =>
-    show q = k + 1 + p
-    have hle : p ≤ q := by
-      cases Nat.le_total p q with
-      | inl hl => exact hl
-      | inr hl => rw [natSubEqZero hl] at h; exact (Nat.not_succ_le_zero k (Nat.le_of_eq h.symm)).elim
-    rw [← h, natSubAddCancel hle]
-
-theorem Rep.exists (x : Int) : ∃ p q, Rep x p q := by
-  cases x with
-  | ofNat n => exact ⟨n, 0, rfl⟩
-  | negSucc n => exact ⟨0, n + 1, rfl⟩
-
-theorem Rep.negOfNat (t p : Nat) : Rep (Int.negOfNat t) p (t + p) := by
-  cases t with
-  | zero =>
-    show p = 0 + (0 + p)
-    rw [Nat.zero_add, Nat.zero_add]
-  | succ t => exact rfl
-
-theorem Rep.addNat {x : Int} {p q : Nat} (h : Rep x p q) (k : Nat) :
-    Rep (x + Int.ofNat k) (p + k) q := by
-  cases x with
-  | ofNat n =>
-    have h : p = n + q := h
-    show p + k = n + k + q
-    rw [h, Nat.add_right_comm]
-  | negSucc n =>
-    have h : q = n + 1 + p := h
-    apply Rep.shift (Rep.sub k (n + 1))
-    rw [h, Nat.add_comm (n + 1) p, ← Nat.add_assoc, Nat.add_comm k p]
-
-theorem Rep.mulNat (n : Nat) {x : Int} {p q : Nat} (h : Rep x p q) :
-    Rep (Int.ofNat n * x) (n * p) (n * q) := by
-  cases x with
-  | ofNat m =>
-    have h : p = m + q := h
-    show n * p = n * m + n * q
-    rw [h, Nat.mul_add]
-  | negSucc m =>
-    have h : q = m + 1 + p := h
-    rw [h, Nat.mul_add]
-    exact Rep.negOfNat _ _
-
-theorem Rep.mulNeg (n : Nat) {x : Int} {p q : Nat} (h : Rep x p q) :
-    Rep (Int.negSucc n * x) ((n + 1) * q) ((n + 1) * p) := by
-  cases x with
-  | ofNat m =>
-    have h : p = m + q := h
-    rw [h, Nat.mul_add]
-    exact Rep.negOfNat _ _
-  | negSucc m =>
-    have h : q = m + 1 + p := h
-    show (n + 1) * q = (n + 1) * (m + 1) + (n + 1) * p
-    rw [h, Nat.mul_add]
+theorem ofNat_lt {k n : Nat} : Int.ofNat k < Int.ofNat n ↔ k < n := by
+  constructor <;> intro h
+  · obtain ⟨d, e⟩ := Int.NonNeg.elim h
+    have h : n = d + (k + 1) := sub_inj (e.trans (sub_zero d).symm)
+    exact h ▸ Nat.le_add_left _ _
+  · obtain ⟨d, rfl⟩ := Nat.exists_add_eq_of_le h
+    exact Int.nonneg_def.2
+      ⟨d, (sub_congr (s := 0) (Nat.add_comm _ d)).trans (sub_zero d)⟩
 
 /-- Existence of quotient and remainder in `Nat`. -/
-theorem natDiv (n : Nat) (hn : 0 < n) (m : Nat) : ∃ q r, m = n * q + r ∧ r < n := by
-  induction m with
-  | zero => exact ⟨0, 0, rfl, hn⟩
-  | succ m ih =>
-    obtain ⟨q, r, e, hr⟩ := ih
-    cases Nat.lt_or_ge (r + 1) n with
-    | inl h => exact ⟨q, r + 1, congrArg Nat.succ e, h⟩
-    | inr h =>
-      refine ⟨q + 1, 0, ?_, hn⟩
-      have h' : r + 1 = n := Nat.le_antisymm hr h
-      show m + 1 = n * q + n
-      rw [e, Nat.add_assoc, h']
+theorem natDiv {n : Nat} (hn : 0 < n) : ∀ m, ∃ q r, m = n * q + r ∧ r < n
+  | 0 => ⟨0, 0, rfl, hn⟩
+  | m + 1 => by
+    obtain ⟨q, r, rfl, hr⟩ := natDiv hn m
+    cases Nat.eq_or_lt_of_le hr with
+    | inl h => exact ⟨q + 1, 0, congrArg (n * q + ·) h, hn⟩
+    | inr h => exact ⟨q, r + 1, rfl, h⟩
 
-theorem natLt {n A B k k' : Nat} (hk : k < n) (h : A < B) : n * A + k < n * B + k' :=
-  Nat.lt_of_lt_of_le (Nat.add_lt_add_left hk (n * A))
-    (Nat.le_trans (Nat.mul_le_mul_left n h) (Nat.le_add_right _ _))
+theorem natLe {n A B k k' : Nat} (hk' : k' < n) (e : n * A + k = n * B + k') : A ≤ B :=
+  Nat.le_of_not_lt fun h => Nat.not_le_of_lt (Nat.add_lt_add_left hk' _)
+    (e ▸ Nat.le_trans (Nat.mul_le_mul_left n h) (Nat.le_add_right _ _))
+
+theorem natAddRightCancel {a b : Nat} : ∀ m, a + m = b + m → a = b
+  | 0, h => h
+  | m + 1, h => natAddRightCancel m (Nat.succ.inj h)
 
 /-- Uniqueness of quotient and remainder in `Nat`. -/
 theorem natUniq {n A B k k' : Nat} (hk : k < n) (hk' : k' < n)
     (e : n * A + k = n * B + k') : A = B ∧ k = k' := by
-  cases Nat.lt_trichotomy A B with
-  | inl h => exact (Nat.ne_of_lt (natLt hk h) e).elim
-  | inr h => cases h with
-    | inl h => subst h; exact ⟨rfl, natAddLeftCancel _ e⟩
-    | inr h => exact (Nat.ne_of_lt (natLt hk' h) e.symm).elim
+  cases Nat.le_antisymm (natLe hk' e) (natLe hk e.symm)
+  exact ⟨rfl, natAddRightCancel (n * A) (by rw [Nat.add_comm, e, Nat.add_comm])⟩
 
-theorem nonneg_elim {r : Int} (h : 0 ≤ r) : ∃ k : Nat, r = Int.ofNat k := by
-  cases r with
-  | ofNat k => exact ⟨k, rfl⟩
-  | negSucc k => exact nomatch (show Int.NonNeg (Int.negSucc k) from h)
-
-theorem lt_elim {k n : Nat} (h : Int.ofNat k < Int.ofNat n) : k < n := by
-  have h : Int.NonNeg (Int.subNatNat n (k + 1)) := h
-  have hr := Rep.sub n (k + 1)
-  generalize Int.subNatNat n (k + 1) = x at h hr
-  cases h with
-  | mk m =>
-    have hr : n = m + (k + 1) := hr
-    rw [hr]; exact Nat.le_add_left _ _
-
-theorem lt_intro {k n : Nat} (h : k < n) : Int.ofNat k < Int.ofNat n := by
-  show Int.NonNeg (Int.subNatNat n (k + 1))
-  have e : Int.subNatNat n (k + 1) = Int.ofNat (n - (k + 1)) :=
-    Rep.inj (Rep.sub _ _) (natSubAddCancel h).symm
-  rw [e]; exact ⟨_⟩
-
-/-- The division lemma for `|b| = m + 1`, where `mk u v` stands for `±(u - v)`. -/
-theorem euclid_core (a b : Int) (m : Nat) (mk : Nat → Nat → Int)
-    (hmul : ∀ u v, Rep (b * mk u v) ((m + 1) * u) ((m + 1) * v))
-    (hsurj : ∀ q, ∃ u v, q = mk u v)
-    (hmk : ∀ {u v u' v'}, u + v' = u' + v → mk u v = mk u' v') :
-    ∃ q r : Int, (a = b * q + r ∧ 0 ≤ r ∧ r < Int.ofNat (m + 1)) ∧
-      ∀ q' r' : Int, (a = b * q' + r' ∧ 0 ≤ r' ∧ r' < Int.ofNat (m + 1)) →
+/-- The division lemma for `b = m + 1`. -/
+theorem euclid_pos (a : Int) (m : Nat) :
+    ∃ q r : Int, (a = Int.ofNat (m + 1) * q + r ∧ 0 ≤ r ∧ r < Int.ofNat (m + 1)) ∧
+      ∀ q' r' : Int, (a = Int.ofNat (m + 1) * q' + r' ∧ 0 ≤ r' ∧ r' < Int.ofNat (m + 1)) →
       q' = q ∧ r' = r := by
-  obtain ⟨p, s, ha⟩ := Rep.exists a
-  obtain ⟨u, k, e, hk⟩ := natDiv (m + 1) (Nat.succ_pos m) (p + m * s)
-  have hrep : Rep a ((m + 1) * u + k) ((m + 1) * s) := by
-    apply ha.shift
-    rw [← e, Nat.succ_mul, Nat.add_assoc]
-  refine ⟨mk u s, Int.ofNat k,
-    ⟨hrep.inj ((hmul u s).addNat k), ⟨k⟩, lt_intro hk⟩, ?_⟩
-  intro q' r' ⟨e', h0, hlt⟩
-  obtain ⟨k', rfl⟩ := nonneg_elim h0
-  obtain ⟨u', v', rfl⟩ := hsurj q'
-  have h' := (hmul u' v').addNat k'
-  rw [← e'] at h'
-  have h := h'.uniq hrep
-  rw [Nat.add_right_comm, Nat.add_right_comm _ k, ← Nat.mul_add, ← Nat.mul_add] at h
-  obtain ⟨h1, h2⟩ := natUniq (lt_elim hlt) hk h
-  exact ⟨hmk h1, congrArg Int.ofNat h2⟩
+  obtain ⟨p, s, rfl⟩ := sub_surj a
+  obtain ⟨u, k, e, hk⟩ := natDiv (Nat.succ_pos m) (p + m * s)
+  have ha : Int.subNatNat p s = Int.ofNat (m + 1) * Int.subNatNat u s + Int.ofNat k := by
+    rw [mul_sub, sub_add]
+    exact sub_congr (by rw [← e, Nat.succ_mul, Nat.add_assoc])
+  refine ⟨_, _, ⟨ha, ⟨k⟩, ofNat_lt.2 hk⟩, fun q' r' ⟨e', h0, hlt⟩ => ?_⟩
+  cases r' with
+  | negSucc => cases h0
+  | ofNat k' =>
+    obtain ⟨u', v', rfl⟩ := sub_surj q'
+    rw [ha, mul_sub, mul_sub, sub_add, sub_add] at e'
+    have h := sub_inj e'
+    rw [Nat.add_right_comm, Nat.add_right_comm _ k', ← Nat.mul_add, ← Nat.mul_add] at h
+    obtain ⟨h1, h2⟩ := natUniq hk (ofNat_lt.1 hlt) h
+    exact ⟨sub_congr h1.symm, congrArg Int.ofNat h2.symm⟩
+
+theorem negSucc_mul_neg (m : Nat) : ∀ q : Int, Int.negSucc m * -q = Int.ofNat (m + 1) * q
+  | 0 | .ofNat (_ + 1) | .negSucc _ => rfl
 
 theorem euclids_division_lemma_ver_gen (a b : Int) (hb : b ≠ 0) :
     ∃ q r : Int, (a = b * q + r ∧ 0 ≤ r ∧ r < b.natAbs) ∧
       ∀ q' r' : Int, (a = b * q' + r' ∧ 0 ≤ r' ∧ r' < b.natAbs) →
       q' = q ∧ r' = r := by
-  cases b with
-  | ofNat n => cases n with
-    | zero => exact (hb rfl).elim
-    | succ m =>
-      refine euclid_core a _ m Int.subNatNat
-        (fun u v => Rep.mulNat (m + 1) (Rep.sub u v)) (fun q => ?_)
-        (fun {u v _ _} e => ((Rep.sub u v).shift e).inj (Rep.sub _ _))
-      obtain ⟨u, v, h⟩ := Rep.exists q
-      exact ⟨u, v, h.inj (Rep.sub u v)⟩
-  | negSucc m =>
-    refine euclid_core a _ m (fun u v => Int.subNatNat v u)
-      (fun u v => Rep.mulNeg m (Rep.sub v u)) (fun q => ?_)
-      (fun {u v u' v'} e => ((Rep.sub v u).shift
-        (by rw [Nat.add_comm, ← e, Nat.add_comm])).inj (Rep.sub _ _))
-    obtain ⟨u, v, h⟩ := Rep.exists q
-    exact ⟨v, u, h.inj (Rep.sub u v)⟩
+  match b with
+  | 0 => exact (hb rfl).elim
+  | .ofNat (m + 1) => exact euclid_pos a m
+  | .negSucc m =>
+    obtain ⟨q, r, ⟨e, h⟩, uniq⟩ := euclid_pos a m
+    refine ⟨-q, r, ⟨by rw [negSucc_mul_neg]; exact e, h⟩, fun q' r' ⟨e', h'⟩ => ?_⟩
+    rw [← Int.neg_neg q', negSucc_mul_neg] at e'
+    obtain ⟨h1, h2⟩ := uniq _ _ ⟨e', h'⟩
+    exact ⟨Int.eq_neg_of_eq_neg h1.symm, h2⟩
 
 /-- info: 'euclids_division_lemma_ver_gen' does not depend on any axioms -/
 #guard_msgs in
