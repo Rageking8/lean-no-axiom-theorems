@@ -6,7 +6,7 @@ An odd prime $p$ can be written as the sum of two integer squares, $p = a^2 + b^
 
 ## Lean
 
-[Full proof (713 lines)](fermats_theorem_on_sums_of_two_squares.lean)
+[Full proof (223 lines)](fermats_theorem_on_sums_of_two_squares.lean)
 
 ```lean4
 def IsPrime (p : Nat) : Prop :=
