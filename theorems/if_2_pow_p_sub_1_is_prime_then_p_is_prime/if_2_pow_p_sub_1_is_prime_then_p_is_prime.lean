@@ -26,7 +26,7 @@ theorem two_pow_sub_one_inj_aux {a b : Nat} (h : 2 ^ a - 1 = 2 ^ b - 1) : a = b 
       (h ▸ Nat.pow_le_pow_right (Nat.succ_pos 1) hlt)
   Nat.le_antisymm (le h) (le h.symm)
 
-theorem if_2_p_1_is_prime_then_p_is_prime (p : Nat)
+theorem if_2_pow_p_sub_1_is_prime_then_p_is_prime (p : Nat)
     (h : IsPrime (2 ^ p - 1)) : IsPrime p := by
   refine ⟨?_, fun d ⟨k, hk⟩ => ?_⟩
   · match p, h.1 with
@@ -37,6 +37,6 @@ theorem if_2_p_1_is_prime_then_p_is_prime (p : Nat)
     exact (h.2 (2 ^ d - 1) ⟨c, by rw [hk, hc]; rfl⟩).imp
       (two_pow_sub_one_inj_aux (b := 1)) two_pow_sub_one_inj_aux
 
-/-- info: 'if_2_p_1_is_prime_then_p_is_prime' does not depend on any axioms -/
+/-- info: 'if_2_pow_p_sub_1_is_prime_then_p_is_prime' does not depend on any axioms -/
 #guard_msgs in
-#print axioms if_2_p_1_is_prime_then_p_is_prime
+#print axioms if_2_pow_p_sub_1_is_prime_then_p_is_prime

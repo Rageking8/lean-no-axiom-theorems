@@ -9,7 +9,7 @@ Each of the following has only one version unless otherwise stated.
 1. [Euclid's theorem](theorems/euclids_theorem/README.md)
 1. [$`\sqrt{2}`$ irrational](theorems/sqrt_two_irrational/README.md)
 1. [Euler's four-square identity](theorems/eulers_four_square_identity/README.md) (2 versions)
-1. [If $`2^p - 1`$ is prime, then $`p`$ is prime](theorems/if_2_p_1_is_prime_then_p_is_prime/README.md)
+1. [If $`2^p - 1`$ is prime, then $`p`$ is prime](theorems/if_2_pow_p_sub_1_is_prime_then_p_is_prime/README.md)
 1. [Denumerability of the rationals](theorems/denumerability_of_the_rationals/README.md) (2 versions)
 1. [Pythagorean triple classification](theorems/pythagorean_triple_classification/README.md)
 1. [Euclid's lemma](theorems/euclids_lemma/README.md)

@@ -6,13 +6,13 @@ A basic lemma about Mersenne primes: for $2^p - 1$ to be prime, it is necessary 
 
 ## Lean
 
-[Full proof (42 lines)](if_2_p_1_is_prime_then_p_is_prime.lean)
+[Full proof (42 lines)](if_2_pow_p_sub_1_is_prime_then_p_is_prime.lean)
 
 ```lean4
 def IsPrime (p : Nat) : Prop :=
   2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
 
-theorem if_2_p_1_is_prime_then_p_is_prime (p : Nat)
+theorem if_2_pow_p_sub_1_is_prime_then_p_is_prime (p : Nat)
     (h : IsPrime (2 ^ p - 1)) : IsPrime p := by
   sorry
 ```
