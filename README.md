@@ -17,6 +17,7 @@ Each of the following has only one version unless otherwise stated.
 1. [Euclid's division lemma](theorems/euclids_division_lemma/README.md) (3 versions)
 1. [Bézout's identity](theorems/bezouts_identity/README.md) (2 versions)
 1. [Sophie Germain's identity](theorems/sophie_germains_identity/README.md) (2 versions)
+1. [Trivial inequality: $`x^2 \ge 0`$](theorems/trivial_inequality_x_pow_2_ge_0/README.md)
 
 ## Lean proofs
 
