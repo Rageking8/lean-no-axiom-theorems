@@ -8,7 +8,7 @@ Euclid's division lemma (also known as the division theorem or division algorith
 
 ### Version natural
 
-[Full proof (46 lines)](euclids_division_lemma_ver_nat.lean)
+[Full proof (27 lines)](euclids_division_lemma_ver_nat.lean)
 
 For all $a, b \in ℕ$ with $b \gt 0$, there exist unique $q, r \in ℕ$ such that $a = bq + r$ and $r \lt b$.
 
