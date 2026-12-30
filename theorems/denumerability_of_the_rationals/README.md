@@ -18,7 +18,7 @@ theorem denumerability_of_the_rationals_ver_invert : ∃ (f : Nat → Rat)
 
 ### Version bijective
 
-[Full proof (274 lines)](denumerability_of_the_rationals_ver_biject.lean)
+[Full proof (110 lines)](denumerability_of_the_rationals_ver_biject.lean)
 
 ```lean4
 theorem denumerability_of_the_rationals_ver_biject : ∃ f : Nat → Rat,
