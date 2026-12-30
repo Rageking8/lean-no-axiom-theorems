@@ -8,7 +8,7 @@ A polynomial identity for $x^4 + 4y^4$.
 
 ### Version squares
 
-[Full proof (193 lines)](sophie_germains_identity_ver_squares.lean)
+[Full proof (81 lines)](sophie_germains_identity_ver_squares.lean)
 
 $x^4 + 4y^4 = ((x + y)^2 + y^2) \cdot ((x - y)^2 + y^2)$
 
