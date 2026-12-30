@@ -8,7 +8,7 @@ The rationals are denumerable, meaning there is a bijection between the natural 
 
 ### Version invertible
 
-[Full proof (213 lines)](denumerability_of_the_rationals_ver_invert.lean)
+[Full proof (119 lines)](denumerability_of_the_rationals_ver_invert.lean)
 
 ```lean4
 theorem denumerability_of_the_rationals_ver_invert : ∃ (f : Nat → Rat)
