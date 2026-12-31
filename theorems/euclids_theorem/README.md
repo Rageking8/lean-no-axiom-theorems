@@ -2,7 +2,7 @@
 
 [Wikipedia](https://en.wikipedia.org/wiki/Euclid%27s_theorem) | [Mathlib docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html#Nat.exists_infinite_primes)
 
-There exists infinitely many prime numbers.
+There exist infinitely many prime numbers.
 
 ## Lean
 
