@@ -15,3 +15,4 @@ Each of the following has only one version unless otherwise stated.
 1. [Sophie Germain's identity](sophie_germains_identity/README.md) (2 versions)
 1. [Trivial inequality: $x^2 \ge 0$](trivial_inequality_x_pow_2_ge_0/README.md) (3 versions)
 1. [Fermat's Last Theorem (n = 4)](fermats_last_theorem_n_4/README.md)
+1. [Fermat's Last Theorem (n = 3)](fermats_last_theorem_n_3/README.md)
