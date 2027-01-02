@@ -43,3 +43,9 @@ Example prompt for asking an AI to complete the theorems:
 ```txt
 Complete the following Lean 4 proof on the latest nightly without using Mathlib or any axioms (no propext, Quot.sound, or Classical.choice):
 ```
+
+Example prompt for asking an AI to lightly golf a proof:
+
+```txt
+Review the following Lean 4 proof for redundancies, and refactor it to make it shorter:
+```
