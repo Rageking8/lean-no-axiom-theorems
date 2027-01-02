@@ -28,7 +28,7 @@ theorem trivial_inequality_x_pow_2_ge_0_ver_int (x : Int) :
 
 ### Version rational
 
-[Full proof (229 lines)](trivial_inequality_x_pow_2_ge_0_ver_rat.lean)
+[Full proof (170 lines)](trivial_inequality_x_pow_2_ge_0_ver_rat.lean)
 
 ```lean4
 def RatPow (q : Rat) (n : Nat) : Rat :=
